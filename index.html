@@ -236,6 +236,59 @@ footer p{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-
 
 .section-title{display:flex; align-items:baseline; gap:12px; margin-bottom:10px;}
 .section-title .n{font-family:'IBM Plex Mono',monospace; color:var(--ink-soft); font-size:13px;}
+
+/* today banner */
+.today-banner{
+  display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
+  background:var(--forest); color:#fff; border-radius:var(--radius);
+  padding:16px 22px; margin-bottom:28px;
+}
+.today-banner .eyebrow{color:rgba(255,255,255,0.75);}
+.today-banner b{font-family:'Fraunces',serif; font-size:19px; font-weight:600;}
+.today-banner .btn{border-color:#fff; color:#fff;}
+.today-banner .btn:hover{background:#fff; color:var(--forest);}
+
+/* tip box */
+.tip-box{
+  background:rgba(185,142,31,0.1); border:1px solid rgba(185,142,31,0.35);
+  border-radius:var(--radius); padding:16px 20px; margin:26px 0; display:flex; gap:12px;
+}
+.tip-box .ico{flex-shrink:0; font-size:18px;}
+.tip-box .eyebrow{color:var(--gold); margin-bottom:4px;}
+
+/* notes */
+.notes-section{margin-top:30px; padding-top:24px; border-top:1px solid var(--line);}
+.notes-list{display:flex; flex-direction:column; gap:10px; margin:16px 0;}
+.note-item{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:12px 16px; display:flex; justify-content:space-between; gap:12px; align-items:flex-start;
+}
+.note-item p{margin:0; font-size:14px;}
+.note-item .ts{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-soft); margin-top:4px;}
+.note-item button{background:none; border:none; cursor:pointer; color:var(--ink-soft); font-size:15px; flex-shrink:0;}
+.note-add{display:flex; gap:10px; margin-top:10px;}
+.note-add textarea{
+  flex:1; border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+  font-family:'Work Sans'; font-size:14px; resize:vertical; min-height:44px;
+}
+.notes-empty{color:var(--ink-soft); font-size:13.5px; font-style:italic;}
+
+/* contacts */
+.contact-card{display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap;}
+.contact-card .grp{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--adriatic); text-transform:uppercase; letter-spacing:.06em; margin-bottom:4px;}
+.contact-card .phone{font-family:'IBM Plex Mono',monospace; font-size:14px; font-weight:600; white-space:nowrap;}
+
+/* checklist */
+.check-item{
+  display:flex; align-items:flex-start; gap:12px; padding:14px 0; border-top:1px solid var(--line);
+}
+.check-item:first-of-type{border-top:none;}
+.check-item input[type=checkbox]{width:19px; height:19px; margin-top:2px; accent-color:var(--forest); cursor:pointer; flex-shrink:0;}
+.check-item label{font-size:15px; cursor:pointer;}
+.check-item.done label{color:var(--ink-soft); text-decoration:line-through;}
+.check-progress{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-soft); margin-bottom:6px;}
+.progress-bar{height:5px; background:var(--paper-dark); border-radius:4px; overflow:hidden; margin-bottom:20px;}
+.progress-bar > div{height:100%; background:var(--forest); transition:width .3s ease;}
 </style>
 </head>
 <body>
@@ -529,6 +582,61 @@ DAYS.forEach(d=>{
   });
 });
 
+// Consejos del asistente — una recomendación práctica extra por día
+const TIPS = {
+  1:"Documentos de los 9 en una sola carpeta (pasaportes, reservas, seguro de viaje) — les va a ahorrar tiempo en cada check-in del viaje.",
+  2:"El primer día siempre cuesta más de lo que parece por el jet lag. No agenden nada exigente — el plan de solo descansar y pasear está bien pensado.",
+  3:"Lleven agua y protector solar: entre el Retiro y el Bernabéu es un día largo caminando bajo el sol de julio.",
+  4:"Compren los billetes de AVE con varios días de antelación — en agosto suben rápido y para 9 personas la diferencia de precio es notable.",
+  5:"Es la última noche en Madrid: aprovechen para comprar cualquier cosa que falte antes de entrar a zona euro-no-euro (Serbia usa dinares).",
+  6:"Cambien algo de efectivo a dinares serbios apenas lleguen — varias actividades en Zlatibor solo aceptan efectivo.",
+  7:"El calzado cómodo es clave hoy: cueva, cascadas y senderos cortos pero constantes todo el día.",
+  8:"El tren Šargan 8 solo acepta efectivo y se llena rápido en agosto — compren los tickets con anticipación si pueden.",
+  9:"Día más tranquilo — buen momento para lavar ropa y organizar maletas antes del tramo más largo en carretera.",
+  10:"Es un día largo de carretera con muchas paradas cortas — mejor comer algo ligero en el camino y guardar el hambre fuerte para el almuerzo en Savardak.",
+  11:"Elijan con tiempo entre Ostrog y Skadar según el ánimo del grupo ese día — intentar los dos junto con la ciudad puede ser demasiado para un solo día con niños.",
+  12:"Ropa que cubra hombros y rodillas para el Monasterio de Cetinje y el Mausoleo de Njegoš — llévenla a mano, no en la maleta del carro.",
+  13:"La carretera serpentina a Kotor marea a algunos — quien se maree fácil, mejor ir adelante en el auto y comer ligero antes de salir.",
+  14:"Confirmen el tour en bote por WhatsApp la noche anterior, no el mismo día — con 9 personas los operadores necesitan margen para acomodar al grupo.",
+  15:"Los 1.400 escalones de las Murallas de Kotor se hacen mejor temprano, antes de que suba el calor del mediodía.",
+  16:"Lleven los 9 pasaportes a mano (no en el maletero) para el cruce por el corredor de Neum — puede haber cola en la frontera.",
+  17:"Reserven el tour de Game of Thrones con un par de días de antelación — en agosto se llena rápido.",
+  18:"Stari Most se ve distinto de día y de noche — si el tiempo alcanza, vale la pena verlo en ambos momentos.",
+  19:"Si manejan de noche hacia Višegrad, tengan cuidado con la carretera de montaña — mejor no apurar el tramo final del día.",
+  20:"Es el tramo de carretera más largo del viaje (4:30h) — buena oportunidad para turnos de manejo y paradas de descanso cada 1.5-2 horas.",
+  21:"Día libre — buen momento para que cada familia decida su propio plan sin agenda fija.",
+  22:"Reconfirmen el vuelo Belgrado–Madrid un día antes — es la única conexión larga que queda antes de volver a casa.",
+  23:"Lleguen al aeropuerto de Madrid con margen: el vuelo de regreso a Lima sale de madrugada (1:45 AM).",
+};
+
+const CONTACTS = [
+  {group:"Emergencias", name:"Número de emergencias (España, Serbia, Montenegro, Croacia, Bosnia)", phone:"112", note:"Válido en los 5 países del itinerario."},
+  {group:"Guía / conductor", name:"Gordan — Herceg Novi", phone:"", note:"Contacto local en Herceg Novi para los días 13 a 15."},
+  {group:"Tours en bote", name:"Montenegro Wild Boat", phone:"+382 69 230 220", note:"Tour Cueva Azul + Mamula + Rose (Día 14)."},
+  {group:"Tours en bote", name:"Barba Boats", phone:"+382 69 462 608", note:"Alternativa para el mismo tour en Herceg Novi (Día 14)."},
+  {group:"Tours en bote", name:"Boat Milica", phone:"+382 67 755 355", note:"Tour Lago Skadar desde Virpazar (Día 11)."},
+  {group:"Tours en bote", name:"Lake Skadar Cruise", phone:"+382 67 040 277", note:"Alternativa para el tour del Lago Skadar (Día 11)."},
+  {group:"Tours a pie", name:"Dubrovnik Walking Tours (Game of Thrones)", phone:"+385 95 744 7474", note:"Tour temático en la ciudad vieja de Dubrovnik (Día 17)."},
+  {group:"Reservas online", name:"Dubrovnik Pass", phone:"visitdubrovnik.hr", note:"Comprar antes de llegar — incluye murallas y Fort Lovrijenac."},
+  {group:"Reservas online", name:"Tren Šargan 8", phone:"srbijavoz.rs", note:"Solo efectivo el día del viaje; comprar con antelación si es posible."},
+  {group:"Reservas online", name:"AVE Madrid–Barcelona", phone:"renfe.com", note:"Comprar con varios días de antelación por la demanda de agosto."},
+];
+
+const CHECKLIST_ITEMS = [
+  {id:"vuelos", label:"Vuelos Lima–Madrid–Belgrado / Belgrado–Madrid–Lima confirmados", day:1},
+  {id:"auto", label:"Alquiler de carro en Belgrado confirmado", day:6},
+  {id:"bernabeu", label:"Tour Bernabéu reservado online", day:3},
+  {id:"campnou", label:"Camp Nou + Museo — reserva obligatoria online", day:4},
+  {id:"ave", label:"Billetes AVE Madrid–Barcelona comprados", day:4},
+  {id:"sargan", label:"Tickets del Tren Šargan 8 asegurados", day:8},
+  {id:"boteazul", label:"Tour en bote Cueva Azul + Mamula + Rose confirmado por WhatsApp", day:14},
+  {id:"boteskadar", label:"Tour en bote Lago Skadar reservado", day:11},
+  {id:"dubrovnikpass", label:"Dubrovnik Pass comprado online", day:16},
+  {id:"murallasdub", label:"Entrada a las Murallas de Dubrovnik reservada online", day:16},
+  {id:"gotdub", label:"Tour de Game of Thrones en Dubrovnik reservado", day:17},
+  {id:"pasaportes", label:"Pasaportes de los 9 a mano para el cruce de Neum", day:16},
+];
+
 /* =========================================================
    RENDER
 ========================================================= */
@@ -536,9 +644,25 @@ const app = document.getElementById('app');
 
 function pill(text, cls){ return `<span class="pill ${cls||''}">${text}</span>`; }
 
+function getTodayDay(){
+  const now = new Date();
+  const todayStr = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+  return DAYS.find(d=>d.date===todayStr) || null;
+}
+
 function renderHome(){
   const first = DAYS[0], next = DAYS[1];
+  const today = getTodayDay();
   app.innerHTML = `
+    ${today ? `
+      <div class="today-banner" style="margin-top:26px;">
+        <div>
+          <div class="eyebrow">Hoy · ${today.label}</div>
+          <b>Día ${today.num}: ${today.title}</b>
+        </div>
+        <button class="btn" onclick="navigate('day-${today.num}')">Ver el plan de hoy →</button>
+      </div>
+    ` : ''}
     <section class="hero">
       <div class="eyebrow">23 días · 6 países · 9 viajeros</div>
       <h1>Europa 2026</h1>
@@ -637,12 +761,84 @@ function renderDay(num){
         </div>
       `:''}
 
+      ${TIPS[d.num] ? `
+        <div class="tip-box">
+          <div class="ico">💡</div>
+          <div>
+            <div class="eyebrow">Consejo del asistente</div>
+            <p style="margin:0; font-size:14px;">${TIPS[d.num]}</p>
+          </div>
+        </div>
+      `:''}
+
+      <div class="notes-section">
+        <div class="eyebrow" style="margin-bottom:4px;">Notas de la familia</div>
+        <p style="color:var(--ink-soft); font-size:13px; margin:0 0 10px;">Cualquiera del grupo puede añadir notas aquí — se guardan y las ven todos.</p>
+        <div class="notes-list" id="notes-list-${d.num}"></div>
+        <div class="note-add">
+          <textarea id="note-input-${d.num}" placeholder="Ej: reservamos el bote para las 9am, confirmado con Gordan..."></textarea>
+          <button class="btn primary" onclick="addNote(${d.num})">Guardar</button>
+        </div>
+      </div>
+
       <div class="day-nav">
         ${prev? `<button class="btn" onclick="navigate('day-${prev.num}')">← Día ${prev.num}: ${prev.city.split(' → ')[0]}</button>` : `<button class="btn" onclick="navigate('home')">← Inicio</button>`}
         ${next? `<button class="btn primary" onclick="navigate('day-${next.num}')">Día ${next.num}: ${next.city.split(' → ').pop()} →</button>` : `<button class="btn primary" onclick="navigate('home')">Fin del viaje — Inicio →</button>`}
       </div>
     </section>
   `;
+  loadNotes(d.num);
+}
+
+/* ---------- Notes (persisted, shared across the family) ---------- */
+async function loadNotes(dayNum){
+  const listEl = document.getElementById(`notes-list-${dayNum}`);
+  if(!listEl) return;
+  listEl.innerHTML = `<p class="notes-empty">Cargando notas...</p>`;
+  try{
+    const res = await window.storage.get(`notes:day-${dayNum}`, true);
+    const notes = res ? JSON.parse(res.value) : [];
+    renderNotesList(dayNum, notes);
+  }catch(e){
+    renderNotesList(dayNum, []);
+  }
+}
+function renderNotesList(dayNum, notes){
+  const listEl = document.getElementById(`notes-list-${dayNum}`);
+  if(!listEl) return;
+  listEl.innerHTML = notes.length ? notes.map(n=>`
+    <div class="note-item">
+      <div>
+        <p>${n.text}</p>
+        <div class="ts">${n.ts}</div>
+      </div>
+      <button onclick="deleteNote(${dayNum}, '${n.id}')" title="Eliminar nota">✕</button>
+    </div>
+  `).join('') : `<p class="notes-empty">Todavía no hay notas para este día.</p>`;
+}
+async function addNote(dayNum){
+  const input = document.getElementById(`note-input-${dayNum}`);
+  const text = input.value.trim();
+  if(!text) return;
+  try{
+    const res = await window.storage.get(`notes:day-${dayNum}`, true).catch(()=>null);
+    const notes = res ? JSON.parse(res.value) : [];
+    notes.push({id:'n'+Date.now(), text, ts:new Date().toLocaleString('es-PE',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})});
+    await window.storage.set(`notes:day-${dayNum}`, JSON.stringify(notes), true);
+    input.value = '';
+    renderNotesList(dayNum, notes);
+  }catch(e){
+    alert('No se pudo guardar la nota. Intenta de nuevo.');
+  }
+}
+async function deleteNote(dayNum, noteId){
+  try{
+    const res = await window.storage.get(`notes:day-${dayNum}`, true).catch(()=>null);
+    let notes = res ? JSON.parse(res.value) : [];
+    notes = notes.filter(n=>n.id!==noteId);
+    await window.storage.set(`notes:day-${dayNum}`, JSON.stringify(notes), true);
+    renderNotesList(dayNum, notes);
+  }catch(e){}
 }
 
 let guideFilter = "Todos";
@@ -688,6 +884,77 @@ function renderPlaceResults(){
   `).join('') : `<p style="color:var(--ink-soft);">No se encontraron lugares con esa búsqueda.</p>`;
 }
 
+/* ---------- Contacts ---------- */
+function renderContacts(){
+  const groups = Array.from(new Set(CONTACTS.map(c=>c.group)));
+  app.innerHTML = `
+    <section style="padding-top:40px;">
+      <div class="eyebrow">Para tener a mano</div>
+      <h2 style="font-size:32px;">Contactos clave</h2>
+      <p style="color:var(--ink-soft); max-width:600px;">Números y enlaces que probablemente necesiten en el momento, sin tener que buscar en cada día del itinerario.</p>
+      ${groups.map(g=>`
+        <div style="margin-top:26px;">
+          <div class="eyebrow" style="color:var(--adriatic); margin-bottom:8px;">${g}</div>
+          ${CONTACTS.filter(c=>c.group===g).map(c=>`
+            <div class="card contact-card">
+              <div>
+                <b style="font-size:15px;">${c.name}</b>
+                ${c.note? `<div style="font-size:13px; color:var(--ink-soft); margin-top:4px;">${c.note}</div>`:''}
+              </div>
+              ${c.phone? `<div class="phone">${c.phone}</div>`:''}
+            </div>
+          `).join('')}
+        </div>
+      `).join('')}
+    </section>
+  `;
+}
+
+/* ---------- Checklist (persisted, shared across the family) ---------- */
+async function renderChecklist(){
+  app.innerHTML = `
+    <section style="padding-top:40px;">
+      <div class="eyebrow">Antes de que llegue el día</div>
+      <h2 style="font-size:32px;">Checklist de reservas</h2>
+      <p style="color:var(--ink-soft); max-width:600px;">Lo que conviene tener asegurado antes del viaje o de cada tramo. Cualquiera del grupo puede marcar lo que ya está listo — se guarda para todos.</p>
+      <div id="checklist-progress"></div>
+      <div id="checklist-items" class="card"></div>
+    </section>
+  `;
+  let state = {};
+  try{
+    const res = await window.storage.get('checklist', true);
+    state = res ? JSON.parse(res.value) : {};
+  }catch(e){ state = {}; }
+  renderChecklistItems(state);
+}
+function renderChecklistItems(state){
+  const done = CHECKLIST_ITEMS.filter(i=>state[i.id]).length;
+  const total = CHECKLIST_ITEMS.length;
+  document.getElementById('checklist-progress').innerHTML = `
+    <div class="check-progress">${done} de ${total} listas</div>
+    <div class="progress-bar"><div style="width:${(done/total*100)}%;"></div></div>
+  `;
+  document.getElementById('checklist-items').innerHTML = CHECKLIST_ITEMS.map(item=>`
+    <div class="check-item ${state[item.id]?'done':''}">
+      <input type="checkbox" id="chk-${item.id}" ${state[item.id]?'checked':''} onchange="toggleChecklist('${item.id}')"/>
+      <label for="chk-${item.id}">${item.label} <span class="mono" style="color:var(--ink-soft); font-size:11.5px;">— Día ${item.day}</span></label>
+    </div>
+  `).join('');
+}
+async function toggleChecklist(id){
+  let state = {};
+  try{
+    const res = await window.storage.get('checklist', true).catch(()=>null);
+    state = res ? JSON.parse(res.value) : {};
+  }catch(e){ state = {}; }
+  state[id] = !state[id];
+  try{
+    await window.storage.set('checklist', JSON.stringify(state), true);
+  }catch(e){}
+  renderChecklistItems(state);
+}
+
 /* ---------- Chat ---------- */
 let chatHistory = [];
 const SUGGESTIONS = [
@@ -697,16 +964,14 @@ const SUGGESTIONS = [
   "Danos un resumen del día que llegamos a Kotor",
 ];
 
-function renderChat(){
+async function renderChat(){
   app.innerHTML = `
     <section style="padding-top:40px;">
       <div class="eyebrow">Asistente de viaje</div>
       <h2 style="font-size:32px;">Pregúntale a la IA</h2>
-      <p style="color:var(--ink-soft); max-width:600px;">Conoce todo el itinerario: fechas, actividades, alojamientos y consejos. Pregúntale lo que sea sobre el viaje.</p>
+      <p style="color:var(--ink-soft); max-width:600px;">Conoce todo el itinerario: fechas, actividades, alojamientos y consejos. Pregúntale lo que sea sobre el viaje. Esta conversación se guarda solo en tu dispositivo.</p>
       <div class="chat-box">
-        <div class="chat-msgs" id="chat-msgs">
-          <div class="msg bot">¡Hola! Soy tu asistente para el viaje a Europa 2026. Conozco todo el itinerario día a día: actividades, horarios, precios, alojamientos y rutas. Pregúntame lo que necesites — por ejemplo, "estamos en el centro de Madrid, ¿qué hacemos?" o "¿qué nos falta reservar antes de agosto?".</div>
-        </div>
+        <div class="chat-msgs" id="chat-msgs"></div>
         <div class="chat-input-row">
           <input id="chat-input" placeholder="Escribe tu pregunta..." onkeydown="if(event.key==='Enter') sendChat();"/>
           <button class="btn primary" onclick="sendChat()">Enviar</button>
@@ -714,9 +979,32 @@ function renderChat(){
       </div>
       <div class="suggestions">
         ${SUGGESTIONS.map(s=>`<button onclick="sendChat('${s.replace(/'/g,"\\'")}')">${s}</button>`).join('')}
+        <button onclick="clearChat()" style="color:var(--rust); border-color:var(--rust);">Borrar conversación</button>
       </div>
     </section>
   `;
+  const msgsEl = document.getElementById('chat-msgs');
+  try{
+    const res = await window.storage.get('chat-history', false);
+    chatHistory = res ? JSON.parse(res.value) : [];
+  }catch(e){ chatHistory = []; }
+
+  if(chatHistory.length===0){
+    msgsEl.innerHTML = `<div class="msg bot">¡Hola! Soy tu asistente para el viaje a Europa 2026. Conozco todo el itinerario día a día: actividades, horarios, precios, alojamientos y rutas. Pregúntame lo que necesites — por ejemplo, "estamos en el centro de Madrid, ¿qué hacemos?" o "¿qué nos falta reservar antes de agosto?".</div>`;
+  } else {
+    msgsEl.innerHTML = chatHistory.map(m=>`<div class="msg ${m.role==='user'?'user':'bot'}">${m.content}</div>`).join('');
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+  }
+}
+
+async function saveChatHistory(){
+  try{ await window.storage.set('chat-history', JSON.stringify(chatHistory), false); }catch(e){}
+}
+
+async function clearChat(){
+  chatHistory = [];
+  try{ await window.storage.delete('chat-history', false); }catch(e){}
+  renderChat();
 }
 
 function buildItinerarySummary(){
@@ -762,6 +1050,7 @@ Responde siempre en español, de forma cálida, concreta y práctica, como un gu
     const reply = (data.content||[]).map(c=>c.text||'').join('\n').trim() || "No pude generar una respuesta, intenta de nuevo.";
     chatHistory.push({role:"assistant", content:reply});
     document.getElementById(loadingId).outerHTML = `<div class="msg bot">${reply}</div>`;
+    saveChatHistory();
   }catch(e){
     document.getElementById(loadingId).outerHTML = `<div class="msg bot">Hubo un problema de conexión. Intenta de nuevo en un momento.</div>`;
   }
@@ -782,6 +1071,8 @@ function buildDrawer(){
   nav.innerHTML = `
     <a href="#" class="main-link" onclick="navigate('home');return false;">Inicio</a>
     <a href="#" class="main-link" onclick="navigate('guide');return false;">Guía de lugares</a>
+    <a href="#" class="main-link" onclick="navigate('checklist');return false;">Checklist de reservas</a>
+    <a href="#" class="main-link" onclick="navigate('contacts');return false;">Contactos clave</a>
     <a href="#" class="main-link" onclick="navigate('chat');return false;">Pregúntale a la IA</a>
     <div class="grp-title">El itinerario · día a día</div>
     ${DAYS.map(d=>`
@@ -809,6 +1100,8 @@ function render(route){
   if(route==='home' || !route) renderHome();
   else if(route==='guide') renderGuide();
   else if(route==='chat') renderChat();
+  else if(route==='contacts') renderContacts();
+  else if(route==='checklist') renderChecklist();
   else if(route.startsWith('day-')) renderDay(parseInt(route.split('-')[1]));
   else renderHome();
 
